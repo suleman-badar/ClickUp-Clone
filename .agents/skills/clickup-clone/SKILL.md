@@ -14,42 +14,33 @@ Always operate in **Ponytail `ultra`** mode (question unnecessary complexity fir
 
 ---
 
-## 1. Adding or Modifying an API Route
+## 1. Adding or Modifying a Backend Feature (4 Layer Express Pattern)
 
-Follow this exact order on every route handler:
+Follow `routes` → `controllers` → `services` → `repositories` inside `backend/src/`:
 
-1. **Authenticate:** Verify the `HttpOnly` JWT session cookie and load `currentUser`. Return `401` if missing/invalid.
-2. **Authorize (RBAC):**
-   - Check `workspace_members` for `(workspaceId, currentUser.id)`. Return `403` if not a member.
-   - Enforce role matrix:
-     - Workspace settings / delete / role changes → `OWNER`
-     - Invites / member removal / project CRUD → `OWNER | ADMIN`
-     - Task CRUD / S3 uploads / comments / chat → `OWNER | ADMIN | MEMBER`
-     - Read assigned projects, tasks, dashboard → `OWNER | ADMIN | MEMBER | VIEWER`
-   - For `VIEWER` (and project-scoped routes), also verify `project_members` access.
-3. **Validate Input:** Parse `req.json()` / params with a **Zod** schema. Return `400` with clean field errors on failure.
-4. **Execute & Side Effects:**
-   - Run the minimal Prisma query (select only needed fields; never return `password_hash`).
-   - On task status, priority, assignee, or due-date changes, insert a `task_activities` row in the same flow.
-   - On task assignment or new comment, insert a `notifications` row and emit `notification:new` to `user:<id>`.
-5. **Verify:** Run `npx tsc --noEmit` and a targeted test confirming `401`, `403` (especially `VIEWER` blocked on mutations), `400`, and `200/201`.
+1. **`routes/*.routes.ts`:** Register endpoints and attach `requireAuth` and `requireWorkspaceRole([...])` middleware only.
+2. **`controllers/*.controller.ts`:** Parse and validate `req.body` / `req.params` / `req.query` with **Zod** (throw `AppError(400, ...)` on failure), call the service, set/clear cookies and send JSON responses.
+3. **`services/*.service.ts`:** Enforce business and RBAC rules (including `VIEWER` read only and `project_members` checks), trigger `task_activities` / `notifications` side effects and throw `AppError(status, message)`. Never import `prisma` or Express `req`/`res` here.
+4. **`repositories/*.repository.ts`:** The sole layer importing `prisma`. Keep `deletedAt: null` filters centralized here and never select `passwordHash`.
+5. **Verify:** Run `npm run typecheck`, `npm run build` and a targeted test inside `backend/` confirming `401`, `403` (especially `VIEWER` blocked on mutations), `400` and `200/201`.
 
 ---
 
-## 2. Database & Prisma Changes (Supabase PostgreSQL)
+## 2. Database & Prisma Changes (`backend/prisma/schema.prisma`)
 
-1. Edit `prisma/schema.prisma` keeping the 12-table model in `PROJECT_PLAN.md` lean.
+1. Edit `backend/prisma/schema.prisma` keeping the 12 table model lean (soft delete on `User` and `Workspace` only; `updatedAt` on mutable tables).
 2. Ensure required indexes exist on hot query paths:
    - `tasks(project_id, status)`
    - `tasks(assignee_id, due_date)`
    - `tasks(due_date, reminder_sent)`
    - `notifications(user_id, is_read, created_at)`
-3. Run migration & regenerate client:
+3. Run migration & regenerate client from `backend/`:
    ```powershell
+   cd backend
    npx prisma migrate dev --name <short_descriptive_name>
    npx prisma generate
    ```
-4. Never commit `.env` or Supabase credentials. Keep `.env.example` updated whenever a new env var is added.
+4. Never commit `.env` or Supabase credentials. Keep `backend/.env.example` and `frontend/.env.example` updated whenever a new env var is added.
 
 ---
 

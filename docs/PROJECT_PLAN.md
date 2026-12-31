@@ -118,13 +118,13 @@ Enforced on **both** backend API middleware (`requireWorkspaceRole(...)`) and fr
 ### Weeks 1–3: Core Platform (Auth, RBAC, Tasks, S3, My Tasks, Comments & Dashboard)
 
 #### Week 1 — Foundation, Auth, RBAC & Workspaces
-- [ ] Initialize Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui
-- [ ] Connect **Supabase PostgreSQL** and write initial Prisma schema + migrations
-- [ ] Implement Sign-Up, Sign-In, Logout (JWT HTTP-only cookies + `bcrypt`)
-- [ ] Build Workspace CRUD, workspace switcher, member invitations, and RBAC middleware (`Owner`, `Admin`, `Member`, `Viewer`)
+- [x] Initialize Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui
+- [x] Connect **Supabase PostgreSQL** and write initial Prisma schema + migrations
+- [x] Implement Sign-Up, Sign-In, Logout (JWT HTTP-only cookies + `bcrypt`)
+- [x] Build Workspace CRUD, workspace switcher, member invitations, and RBAC middleware (`Owner`, `Admin`, `Member`, `Viewer`)
 
 #### Week 2 — Projects, Tasks, S3 Uploads & My Tasks
-- [ ] Build Project CRUD + project member assignment (enforcing `Viewer` read-only boundaries)
+- [x] Build Project CRUD + project member assignment (enforcing `Viewer` read-only boundaries)
 - [ ] Build Task CRUD with Zod validation (status, priority, assignee, due date)
 - [ ] Build filterable/sortable **Project List View** and Task Detail Drawer
 - [ ] Integrate **AWS S3 Presigned URLs** for secure task file uploads & downloads
