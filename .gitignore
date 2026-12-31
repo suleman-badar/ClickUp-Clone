@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+**/node_modules/
+.pnp
+.pnp.*
+
+# Next.js & Build Outputs
+.next/
+**/.next/
+out/
+build/
+dist/
+**/dist/
+
+# Environment & Secrets
+.env
+**/.env
+.env*.local
+**/.env*.local
+
+# Prisma
+**/*.db
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+**/next-env.d.ts
