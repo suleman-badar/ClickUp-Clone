@@ -61,7 +61,7 @@ async function run() {
   assert.equal(errRes.statusCode, 403);
   assert.equal(errRes.data, undefined);
 
-  console.log("All Week 1 Express Backend Auth & RBAC assertions passed!");
+  console.log("All Auth & RBAC assertions passed!");
 }
 
 run().catch((err) => {

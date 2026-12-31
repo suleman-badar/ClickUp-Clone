@@ -10,8 +10,8 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "test:week1": "tsx tests/week1.test.ts",
-    "test:week2:projects": "tsx tests/week2.projects.test.ts"
+    "test:auth": "tsx tests/auth-rbac.test.ts",
+    "test:projects": "tsx tests/project-rbac.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.8.2",

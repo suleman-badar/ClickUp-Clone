@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { projectController } from "../controllers/project.controller";
 import { workspaceController } from "../controllers/workspace.controller";
 import { requireAuth } from "../middleware/auth";
 import {
@@ -43,4 +44,15 @@ workspaceRouter.delete(
   "/:workspaceId/members/:userId",
   requireWorkspaceRole(MANAGE_WORKSPACE_ROLES),
   workspaceController.removeMember
+);
+
+workspaceRouter.get(
+  "/:workspaceId/projects",
+  requireWorkspaceRole(ALL_ROLES),
+  projectController.listInWorkspace
+);
+workspaceRouter.post(
+  "/:workspaceId/projects",
+  requireWorkspaceRole(MANAGE_WORKSPACE_ROLES),
+  projectController.createInWorkspace
 );

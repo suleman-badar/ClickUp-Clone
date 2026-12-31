@@ -6,6 +6,7 @@ import { ApiResponse } from "./lib/response";
 import { errorHandler } from "./middleware/error";
 import { authRouter } from "./routes/auth.routes";
 import { inviteRouter } from "./routes/invite.routes";
+import { projectRouter } from "./routes/project.routes";
 import { workspaceRouter } from "./routes/workspace.routes";
 
 export const app = express();
@@ -28,6 +29,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/auth", authRouter);
 app.use("/api/workspaces", workspaceRouter);
+app.use("/api/projects", projectRouter);
 app.use("/api/invites", inviteRouter);
 
 app.use(errorHandler);

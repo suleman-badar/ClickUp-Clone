@@ -27,6 +27,7 @@ Follow the globally installed `ponytail` skill at **`ultra`** level on every cod
 2. **Trust boundary validation:** Validate all API payloads and query params with **Zod** before touching Prisma or AWS S3.
 3. **Verification before done:** Run `npx tsc --noEmit` plus at least one targeted test or assertion check for any non trivial logic (RBAC, auth, S3 presign, analytics SQL, cron reminders) before marking a task complete.
 4. **Track progress:** Whenever a milestone item is finished, check off the corresponding box in `docs/PROJECT_PLAN.md`.
+5. **Professional naming:** Always use descriptive, domain based names for files, tests, scripts, branches and identifiers (for example `auth-rbac.test.ts`, `project-rbac.test.ts`). Never use timeline or schedule labels like `week1`, `week2`, `day1` or `milestone1` in filenames, scripts or code.
 
 ## 5. Source of Truth
 * Scope & Roles: `docs/PROJECT_SCOPE.md` (or `PROJECT_SCOPE.md`)
